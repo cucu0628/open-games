@@ -1,0 +1,111 @@
+name: Submit a game
+description: Suggest an open-source game for the game.asked.hu shelf.
+title: "Submission: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding to the shelf! Right after you submit, a bot checks the repository and replies in a comment if anything needs fixing. Editing the issue runs the check again. Once it passes, I review the submission, and after approval the game appears on the site.
+
+        **Requirement:** a public GitHub repository with an open-source license (e.g. MIT, GPL, Apache, MPL, BSD). Games under non-commercial (NC) or "look but don't touch" licenses can't be listed.
+
+  # .github/scripts/submission.js reads the issue by these "label" texts. If you rename one, rename it there too.
+  - type: input
+    id: title
+    attributes:
+      label: Game name
+      placeholder: My Great Game
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      description: The public repository with the game's source code.
+      placeholder: https://github.com/username/game
+    validations:
+      required: true
+
+  - type: input
+    id: play
+    attributes:
+      label: Where can people play or download it?
+      description: For browser games, the URL of the game. Otherwise, the download page. Leave it empty to link only to the source code.
+      placeholder: https://username.github.io/game
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: Up to 200 characters, in English. What is the game about, and what makes it fun?
+      placeholder: A two-player pixel-art beach volleyball game on one keyboard. Jump, dive and spike.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: genres
+    attributes:
+      label: Genre
+      description: Pick up to three.
+      multiple: true
+      options:
+        - Action
+        - Adventure
+        - Arcade
+        - Platformer
+        - Puzzle
+        - Racing
+        - Rhythm
+        - RPG
+        - Simulation
+        - Sports
+        - Strategy
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms
+      description: Where does the game run?
+      options:
+        - label: Browser
+        - label: Windows
+        - label: Linux
+        - label: macOS
+        - label: Android
+        - label: iOS
+
+  - type: textarea
+    id: image
+    attributes:
+      label: Screenshot
+      description: Optional. Drag an image in here (16:9 looks best), or paste an https link to an image in your repository or on your GitHub Pages site.
+
+  - type: dropdown
+    id: color
+    attributes:
+      label: Label color
+      description: Your game's cartridge gets a label in this color.
+      options:
+        - No preference
+        - Yellow
+        - Coral
+        - Green
+        - Blue
+        - Purple
+        - White
+      default: 0
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: The repository is public and includes an open-source license file.
+          required: true
+        - label: The game works. People can play it, download it or build it.
+          required: true

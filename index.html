@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>game.asked.hu – open-source games</title>
+  <meta name="description" content="A directory of open-source games. Every game lives in its own GitHub repository; this page shows you where to play them.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<!-- The GitHub repository (owner/name) that hosts this site. Every "Submit a game" link points here. -->
+<body data-repo="cucu0628/open-games">
+  <a class="skip" href="#polc">Skip to games</a>
+
+  <header class="fejlec">
+    <a class="logo" href="./" aria-label="game.asked.hu, home">
+      <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6l3-3h16l3 3v23H5z" fill="currentColor"/><rect class="lyuk" x="9" y="11" width="14" height="12" rx="1.5"/><path class="vonal" d="M9 6h14M9 8h14" stroke-width="1"/></svg>
+      <span>game<span class="logo-halk">.asked.hu</span></span>
+    </a>
+    <a class="gomb gomb-tele" data-bekuldes href="#bekuldes">Submit a game</a>
+  </header>
+
+  <main>
+    <section class="hos" aria-labelledby="focim">
+      <h1 id="focim">Open-source games, on one&nbsp;shelf.</h1>
+      <p class="bevezeto">Every game here lives in its own GitHub repository. This page just shows you where to find them. Each one comes with its source code: play it, read it, build on it.</p>
+    </section>
+
+    <section class="szurok" aria-label="Search and filter">
+      <div class="szurok-sor">
+        <label class="kereso">
+          <span class="sr">Search</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="kereses" type="search" placeholder="Search by name, description or language" autocomplete="off">
+        </label>
+        <label class="rendezes">
+          <span>Sort</span>
+          <select id="rendezes">
+            <option value="uj">Recently added</option>
+            <option value="csillag">Most stars</option>
+            <option value="nev">Name</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="cimkesor" id="mufajok" hidden>
+        <legend class="sr">Genre</legend>
+      </fieldset>
+      <fieldset class="cimkesor" id="platformok" hidden>
+        <legend class="sr">Platform</legend>
+      </fieldset>
+      <p class="talalat" id="talalat" aria-live="polite"></p>
+    </section>
+
+    <section id="polc" class="polc" aria-label="Games">
+      <ul class="racs" id="racs"></ul>
+      <div class="ures" id="ures" hidden></div>
+    </section>
+
+    <section class="bekuldes" id="bekuldes" aria-labelledby="bekuldes-cim">
+      <h2 id="bekuldes-cim">How a game gets on the shelf</h2>
+      <ol class="lepesek">
+        <li>
+          <h3>You fill in the form</h3>
+          <p>Submissions are GitHub issues, so you'll need a GitHub account. Add the repository, a short description, the genre and platforms, and a screenshot if you have one.</p>
+        </li>
+        <li>
+          <h3>A bot checks the repo</h3>
+          <p>Within seconds it checks that the repository is public, has an open-source license and isn't listed yet. You get the result as a comment and can fix any problems right there.</p>
+        </li>
+        <li>
+          <h3>I review it, and it goes up</h3>
+          <p>If everything looks good, I approve it, and your cartridge shows up on the shelf within a few minutes.</p>
+        </li>
+      </ol>
+      <div class="feltetelek">
+        <h3>What you need</h3>
+        <ul>
+          <li>A public GitHub repository with the game's source code.</li>
+          <li>An open-source license, such as MIT, GPL, Apache or MPL. Non-commercial (NC) licenses don't qualify.</li>
+          <li>A working game that people can play, download or build.</li>
+        </ul>
+        <a class="gomb gomb-tele gomb-nagy" data-bekuldes href="#bekuldes">Submit a game</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lablec">
+    <p>Every game belongs to its creators and is available under its own license.</p>
+    <p><a data-forras href="#">Source code of this site</a></p>
+  </footer>
+
+  <template id="kazetta-sablon">
+    <li class="hely">
+      <article class="kazetta">
+        <div class="bordak" aria-hidden="true"></div>
+        <div class="cimke">
+          <div class="cimke-kep" hidden><img alt="" loading="lazy" decoding="async"></div>
+          <h3 class="cimke-cim"></h3>
+          <p class="cimke-szerzo"></p>
+          <div class="cimke-alj">
+            <span class="licenc"></span>
+            <span class="csillag"></span>
+          </div>
+        </div>
+        <div class="test">
+          <p class="leiras"></p>
+          <p class="mufaj"></p>
+          <ul class="platform-lista" aria-label="Platforms"></ul>
+          <div class="muveletek">
+            <a class="gomb gomb-tele jatek" target="_blank" rel="noopener"></a>
+            <a class="gomb forras" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+      </article>
+    </li>
+  </template>
+</body>
+</html>
