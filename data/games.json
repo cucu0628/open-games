@@ -1,3 +1,30 @@
 {
-  "games": []
+  "games": [
+    {
+      "id": "cucu0628/slopfall",
+      "title": "Slopfall",
+      "repo": "cucu0628/slopfall",
+      "playUrl": "https://asked.hu/slopfall/",
+      "description": "Nightfall Survivors – browser survivor roguelite (Vampire Survivors-like)",
+      "genres": [
+        "Arcade"
+      ],
+      "platforms": [
+        "Browser",
+        "Windows",
+        "Linux",
+        "Android"
+      ],
+      "image": "data/shots/cucu0628--slopfall.webp",
+      "color": "kek",
+      "license": "NOASSERTION",
+      "sourceAvailable": true,
+      "language": "Dart",
+      "stars": 2,
+      "archived": false,
+      "pushedAt": "2026-12-03",
+      "addedAt": "2026-12-03",
+      "issue": 1
+    }
+  ]
 }
