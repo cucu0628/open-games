@@ -83,7 +83,7 @@ body:
     id: image
     attributes:
       label: Screenshot
-      description: Optional. Drag an image in here (16:9 looks best), or paste an https link to an image in your repository or on your GitHub Pages site.
+      description: Optional. Drag an image in here, or paste an https link to a PNG, JPEG or WebP image under 3 MB. 16:9 looks best. It gets copied to this site when your game is approved.
 
   - type: dropdown
     id: color

@@ -44,13 +44,14 @@ const OPEN_LICENSES = new Set([
 // These are definitely not open source (non-commercial, no-derivatives, source-available, etc.).
 const CLOSED_LICENSE = /(-NC|-ND|BUSL|SSPL|Elastic|PolyForm|Commons-Clause)/i;
 
-const IMAGE_HOSTS = [
-  /^github\.com$/, // github.com/user-attachments/... (image dragged into the issue)
-  /^user-images\.githubusercontent\.com$/,
-  /^private-user-images\.githubusercontent\.com$/,
-  /^raw\.githubusercontent\.com$/,
-  /^[a-z0-9-]+\.github\.io$/i,
-];
+// Screenshots are downloaded and stored in this repo on approval, so any https image works.
+const IMAGE_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif" };
+const IMAGE_MAX_BYTES = 3 * 1024 * 1024;
+const SHOTS_DIR = "data/shots";
+
+// Signals in a license text that GitHub couldn't classify.
+const GRANTS = /(permission is hereby granted|redistribution and use in source|free software|apache license|mozilla public license|general public license|public domain|unlicense|creative commons|you (?:may|can) (?:freely )?(?:use, )?(?:copy|modify|distribute|redistribute))/i;
+const RESTRICTIONS = /(all rights reserved|exclusive property|you may not[\s\S]{0,300}\b(?:copy|reproduce|redistribut|modify|derivative))/i;
 
 const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
 
@@ -128,12 +129,8 @@ function normalize(raw) {
   s.image = null;
   const img = findImage(raw.image);
   if (img) {
-    const url = httpsUrl(img);
-    const u = url && new URL(url);
-    const allowed = u && IMAGE_HOSTS.some((re) => re.test(u.hostname)) &&
-      (u.hostname !== "github.com" || u.pathname.startsWith("/user-attachments/"));
-    if (allowed) s.image = url;
-    else errors.push("Drag the screenshot straight into the issue, or link to an https image in your repository or on your GitHub Pages site.");
+    s.image = httpsUrl(img);
+    if (!s.image) errors.push("The screenshot link must start with `https://`. You can also drag the image straight into the issue.");
   }
 
   s.color = COLORS[clean(raw.color)] || null;
@@ -171,6 +168,33 @@ function licenseVerdict(spdx) {
   return "manual"; // NOASSERTION, other, or a rare license
 }
 
+// Downloads the screenshot so it can be checked now and stored on approval.
+async function downloadImage(url) {
+  try {
+    const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "user-agent": "game-asked-hu-bot" } });
+    if (!res.ok) return { error: `The screenshot link returned HTTP ${res.status}. Make sure the image is public.` };
+    const type = (res.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+    const ext = IMAGE_TYPES[type];
+    if (!ext) return { error: `The screenshot link doesn't point to a PNG, JPEG, WebP, GIF or AVIF image (it's \`${type || "unknown"}\`).` };
+    const buffer = Buffer.from(await res.arrayBuffer());
+    if (buffer.length > IMAGE_MAX_BYTES) return { error: `The screenshot is ${(buffer.length / 1048576).toFixed(1)} MB. Keep it under 3 MB.` };
+    return { buffer, ext };
+  } catch (e) {
+    return { error: "The screenshot couldn't be downloaded. Check that the link works and the image is public." };
+  }
+}
+
+// For licenses GitHub can't classify: read the text and catch obviously proprietary ones.
+async function looksProprietary(github, owner, name) {
+  try {
+    const { data } = await github.rest.licenses.getForRepo({ owner, repo: name });
+    const text = Buffer.from(data.content || "", "base64").toString("utf8");
+    return RESTRICTIONS.test(text) && !GRANTS.test(text);
+  } catch {
+    return false;
+  }
+}
+
 async function loadGames(github, context) {
   const { owner, repo } = context.repo;
   const res = await github.rest.repos.getContent({ owner, repo, path: DATA_PATH });
@@ -202,6 +226,10 @@ async function check(github, context, issue) {
       verdict = licenseVerdict(info.license);
       if (verdict === "none") errors.push("The repository has no license. Without one, the code isn't open source. Add a `LICENSE` file (e.g. MIT or GPL-3.0), then edit this issue and the check runs again.");
       if (verdict === "closed") errors.push(`The repository's license (\`${info.license}\`) isn't open source, so the game can't be listed.`);
+      if (verdict === "manual" && await looksProprietary(github, submission.repo.owner, submission.repo.name)) {
+        verdict = "closed";
+        errors.push("The license text reserves all rights (or forbids copying, modifying or sharing the code), so the game isn't open source and can't be listed. Switch to an open-source license such as MIT or GPL-3.0, then edit this issue.");
+      }
       if (verdict === "manual") warnings.push(`GitHub couldn't identify the license (\`${info.license}\`${info.licenseName ? `, ${info.licenseName}` : ""}). I'll check it by hand before approving.`);
       if (info.archived) warnings.push("The repository is archived. It can still be listed, but it will be marked as archived.");
       if (info.fork) warnings.push("The repository is a fork. If you're not the original author, consider submitting the original repository instead.");
@@ -212,7 +240,15 @@ async function check(github, context, issue) {
       if (dup && dup.issue !== issue.number) errors.push(`This game is already on the shelf (${dup.title}).`);
     }
   }
-  return { submission, info, verdict, errors, warnings };
+  let image = null;
+  if (submission.image) {
+    image = await downloadImage(submission.image);
+    if (image.error) {
+      errors.push(image.error);
+      image = null;
+    }
+  }
+  return { submission, info, verdict, image, errors, warnings };
 }
 
 function report(result) {
@@ -229,7 +265,8 @@ function report(result) {
     warnings.forEach((w) => lines.push(`- ${w}`));
   }
   if (info) {
-    const lic = verdict === "open" ? `${info.license} ✅` : `${info.license || "none"} ⚠️`;
+    const mark = verdict === "open" ? "✅" : verdict === "closed" || verdict === "none" ? "❌" : "⚠️";
+    const lic = `${info.license || "none"} ${mark}`;
     lines.push("", "| Repository | License | Stars | Last push |", "|---|---|---|---|",
       `| [${info.fullName}](https://github.com/${info.fullName}) | ${lic} | ${info.stars} | ${info.pushedAt} |`);
   }
@@ -288,6 +325,23 @@ async function runApproval({ github, context, core }) {
 
   const { submission: s, info } = result;
   const id = info.fullName.toLowerCase();
+
+  let imagePath = null;
+  if (result.image) {
+    imagePath = `${SHOTS_DIR}/${id.replace(/[^a-z0-9._-]+/g, "--")}.${result.image.ext}`;
+    let imageSha;
+    try {
+      imageSha = (await github.rest.repos.getContent({ owner, repo, path: imagePath })).data.sha;
+    } catch (e) {
+      if (e.status !== 404) throw e;
+    }
+    await github.rest.repos.createOrUpdateFileContents({
+      owner, repo, path: imagePath, sha: imageSha,
+      message: `Add screenshot: ${s.title} (#${issue.number})`,
+      content: result.image.buffer.toString("base64"),
+    });
+  }
+
   const { json, sha } = await loadGames(github, context);
   json.games = json.games || [];
   const existing = json.games.find((g) => g.id === id);
@@ -299,7 +353,7 @@ async function runApproval({ github, context, core }) {
     description: s.description,
     genres: s.genres,
     platforms: s.platforms,
-    image: s.image,
+    image: imagePath || (existing ? existing.image : null),
     color: s.color,
     license: info.license,
     language: info.language,
