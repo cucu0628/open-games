@@ -228,10 +228,45 @@ a { color: var(--kobalt); text-underline-offset: 0.18em; }
     var(--hej);
   clip-path: polygon(0 16px, 16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
   padding: 0 14px 16px;
-  transition: translate 180ms cubic-bezier(.2,.7,.3,1);
+  transition: translate 260ms cubic-bezier(.2,.8,.25,1.15), background-color 160ms;
 }
 .hely:hover .kazetta,
-.kazetta:focus-within { translate: 0 -12px; }
+.kazetta:focus-within { translate: 0 -22px; }
+/* Mozgás nélkül is látszó visszajelzés (csökkentett mozgásnál ez marad). */
+.hely:hover .cimke,
+.kazetta:focus-within .cimke { filter: brightness(1.08) saturate(1.1); }
+.cimke { transition: filter 160ms; }
+
+/* Betöltéskor a kazetták egymás után becsúsznak a polcra. */
+.racs.erkezik .kazetta {
+  animation: becsusz 560ms cubic-bezier(.2,.8,.3,1.1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+@keyframes becsusz {
+  from { translate: 0 -56px; opacity: 0; }
+  60% { opacity: 1; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+/* Üres polc: szellemkazetta egy üres helyen. */
+.kazetta.szellem {
+  background: transparent;
+  clip-path: none;
+  border: 3px dashed var(--hej-borda);
+  border-radius: 16px 16px 4px 4px;
+  padding-top: 18px;
+}
+.szellem .cimke {
+  background: transparent;
+  box-shadow: none;
+  border: 3px dashed var(--hej-borda);
+  justify-content: center;
+  color: var(--tinta-halk);
+}
+.szellem .cimke-cim { flex: none; color: var(--tinta-halk); }
+.szellem .test p { margin: 0 0 16px; color: var(--tinta-halk); font-size: 0.9375rem; }
+.hely:hover .szellem .cimke { filter: none; }
+.hely:has(.szellem)::after { opacity: 0.55; }
 
 .bordak {
   height: 34px; margin: 0 6px;
@@ -398,5 +433,6 @@ a { color: var(--kobalt); text-underline-offset: 0.18em; }
 
 @media (prefers-reduced-motion: reduce) {
   .kazetta { transition: none; }
+  .racs.erkezik .kazetta { animation: none; }
   .hely:hover .kazetta, .kazetta:focus-within { translate: none; }
 }

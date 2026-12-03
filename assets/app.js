@@ -164,23 +164,41 @@
     ures.hidden = false;
   }
 
+  function szellemKazetta() {
+    const li = document.createElement("li");
+    li.className = "hely";
+    li.innerHTML = `<article class="kazetta szellem">
+        <div class="cimke"><h3 class="cimke-cim">Your game here</h3></div>
+        <div class="test">
+          <p>The shelf is empty. Submit the first open-source game, and this slot is yours.</p>
+          <div class="muveletek"><a class="gomb gomb-tele" target="_blank" rel="noopener">Submit a game</a></div>
+        </div>
+      </article>`;
+    li.querySelector("a").href = bekuldesUrl;
+    return li;
+  }
+
+  let elsoRajz = true;
   function rajzol() {
     const lista = allapot.jatekok.filter(egyezik).sort(rendezok[allapot.rend]);
-    racs.replaceChildren(...lista.map(kazetta));
+    const elemek = lista.map(kazetta);
+    elemek.forEach((li, i) => li.querySelector(".kazetta").style.setProperty("--i", Math.min(i, 12)));
+    if (!allapot.jatekok.length) elemek.push(szellemKazetta());
+    racs.replaceChildren(...elemek);
+    if (elsoRajz) {
+      elsoRajz = false;
+      racs.classList.add("erkezik");
+      const vege = Math.min(elemek.length, 13) * 70 + 800;
+      setTimeout(() => racs.classList.remove("erkezik"), vege);
+    }
     const osszes = allapot.jatekok.length;
     talalat.textContent = lista.length === osszes
       ? `${osszes} ${osszes === 1 ? "game" : "games"} on the shelf`
       : `${lista.length} of ${osszes} games`;
 
     if (!osszes) {
-      const a = document.createElement("a");
-      a.className = "gomb gomb-tele gomb-nagy";
-      a.href = bekuldesUrl;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "Submit a game";
       talalat.textContent = "";
-      uresAllapot("The shelf is empty.", "Submit the first open-source game, and your cartridge will be the first one here.", a);
+      ures.hidden = true;
     } else if (!lista.length) {
       const b = document.createElement("button");
       b.type = "button";
