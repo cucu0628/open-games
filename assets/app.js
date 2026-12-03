@@ -62,7 +62,13 @@
       kep.hidden = false;
     }
 
-    li.querySelector(".licenc").textContent = licencSzoveg(j.license);
+    const licenc = li.querySelector(".licenc");
+    if (j.sourceAvailable) {
+      licenc.textContent = "Source available";
+      licenc.title = "The source code is public, but its license doesn't allow reuse.";
+    } else {
+      licenc.textContent = licencSzoveg(j.license);
+    }
     const csillag = li.querySelector(".csillag");
     if (typeof j.stars === "number") {
       csillag.textContent = `★ ${szamFormatum.format(j.stars)}`;

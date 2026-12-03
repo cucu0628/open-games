@@ -12,6 +12,7 @@ const LABELS = {
   fix: "needs-changes",
   manual: "license-review",
   approved: "approved",
+  exception: "owner-exception",
 };
 
 // Issue form field label -> internal key. If you rename a label in the form, rename it here too.
@@ -216,6 +217,8 @@ async function check(github, context, issue) {
   const { submission, errors, warnings } = normalize(raw);
   let info = null;
   let verdict = null;
+  const licenseErrors = [];
+  const exception = (issue.labels || []).some((l) => (l.name || l) === LABELS.exception);
 
   if (submission.repo) {
     info = await fetchRepo(github, submission.repo.owner, submission.repo.name);
@@ -224,11 +227,17 @@ async function check(github, context, issue) {
       info = null;
     } else {
       verdict = licenseVerdict(info.license);
-      if (verdict === "none") errors.push("The repository has no license. Without one, the code isn't open source. Add a `LICENSE` file (e.g. MIT or GPL-3.0), then edit this issue and the check runs again.");
-      if (verdict === "closed") errors.push(`The repository's license (\`${info.license}\`) isn't open source, so the game can't be listed.`);
+      if (verdict === "none") licenseErrors.push("The repository has no license. Without one, the code isn't open source. Add a `LICENSE` file (e.g. MIT or GPL-3.0), then edit this issue and the check runs again.");
+      if (verdict === "closed") licenseErrors.push(`The repository's license (\`${info.license}\`) isn't open source, so the game can't be listed.`);
       if (verdict === "manual" && await looksProprietary(github, submission.repo.owner, submission.repo.name)) {
         verdict = "closed";
-        errors.push("The license text reserves all rights (or forbids copying, modifying or sharing the code), so the game isn't open source and can't be listed. Switch to an open-source license such as MIT or GPL-3.0, then edit this issue.");
+        licenseErrors.push("The license text reserves all rights (or forbids copying, modifying or sharing the code), so the game isn't open source and can't be listed. Switch to an open-source license such as MIT or GPL-3.0, then edit this issue.");
+      }
+      // The maintainer can list a source-available game with the owner-exception label.
+      if (licenseErrors.length && exception) {
+        warnings.push("The license isn't open source. This game is listed as an owner exception and shows \"Source available\" on the shelf.");
+      } else {
+        errors.push(...licenseErrors);
       }
       if (verdict === "manual") warnings.push(`GitHub couldn't identify the license (\`${info.license}\`${info.licenseName ? `, ${info.licenseName}` : ""}). I'll check it by hand before approving.`);
       if (info.archived) warnings.push("The repository is archived. It can still be listed, but it will be marked as archived.");
@@ -248,7 +257,7 @@ async function check(github, context, issue) {
       image = null;
     }
   }
-  return { submission, info, verdict, image, errors, warnings };
+  return { submission, info, verdict, image, errors, warnings, exception: exception && licenseErrors.length > 0 };
 }
 
 function report(result) {
@@ -356,6 +365,7 @@ async function runApproval({ github, context, core }) {
     image: imagePath || (existing ? existing.image : null),
     color: s.color,
     license: info.license,
+    sourceAvailable: result.exception,
     language: info.language,
     stars: info.stars,
     archived: info.archived,
@@ -396,7 +406,7 @@ async function runRefresh({ github, context, core }) {
       archived: info.archived,
       pushedAt: info.pushedAt,
     });
-    if (licenseVerdict(info.license) === "none" || licenseVerdict(info.license) === "closed") {
+    if (!g.sourceAvailable && (licenseVerdict(info.license) === "none" || licenseVerdict(info.license) === "closed")) {
       core.warning(`License changed: ${g.repo} → ${info.license}. Review it by hand.`);
     }
   }
@@ -416,6 +426,7 @@ async function runSetupLabels({ github, context }) {
     [LABELS.fix, "FF6A4D", "The submitter needs to fix something"],
     [LABELS.manual, "B57BFF", "The license needs a manual review"],
     [LABELS.approved, "2B47E8", "Adding this label publishes the game on the site"],
+    [LABELS.exception, "151C2C", "Maintainer only: list this game even though its license isn't open source"],
   ];
   for (const [name, color, description] of defs) {
     try {

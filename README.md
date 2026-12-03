@@ -19,6 +19,8 @@ Open a **[Submit a game](../../issues/new?template=submit-game.yml)** issue and 
 3. **Approval.** The maintainer adds the `approved` label. `approve-submission.yml` re-runs the check, writes the game into `data/games.json`, comments and closes the issue.
 4. **Deploy.** `deploy.yml` publishes the site again, and the game appears within a few minutes.
 
+**Owner exception:** to list a game whose license isn't open source (e.g. your own "all rights reserved" game), add the `owner-exception` label before `approved`. It only overrides the license check; its cartridge shows "Source available".
+
 To reject a submission, close the issue with a reason. To edit or remove a game, change `data/games.json` directly.
 
 `refresh.yml` updates stars, licenses and archived state weekly. Repositories that disappear or go private are hidden (`"unavailable": true`).
