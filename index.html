@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Jersey+10&family=Sixtyfour:BLED,SCAN@0..100,-53..100&display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
 </head>
@@ -19,23 +19,25 @@
 
   <header class="fejlec">
     <a class="logo" href="./" aria-label="game.asked.hu, home">
-      <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6l3-3h16l3 3v23H5z" fill="currentColor"/><rect class="lyuk" x="9" y="11" width="14" height="12" rx="1.5"/><path class="vonal" d="M9 6h14M9 8h14" stroke-width="1"/></svg>
+      <svg class="logo-ikon" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect fill="#8A5A00" x="2" y="0" width="6" height="1"/><rect fill="#8A5A00" x="1" y="1" width="1" height="1"/><rect fill="#FFD23F" x="2" y="1" width="6" height="1"/><rect fill="#8A5A00" x="8" y="1" width="1" height="1"/><rect fill="#8A5A00" x="0" y="2" width="1" height="1"/><rect fill="#FFD23F" x="1" y="2" width="3" height="1"/><rect fill="#8A5A00" x="4" y="2" width="1" height="1"/><rect fill="#FFD23F" x="5" y="2" width="4" height="1"/><rect fill="#8A5A00" x="9" y="2" width="1" height="1"/><rect fill="#8A5A00" x="0" y="3" width="1" height="1"/><rect fill="#FFD23F" x="1" y="3" width="2" height="1"/><rect fill="#8A5A00" x="3" y="3" width="3" height="1"/><rect fill="#FFD23F" x="6" y="3" width="3" height="1"/><rect fill="#8A5A00" x="9" y="3" width="1" height="1"/><rect fill="#8A5A00" x="0" y="4" width="1" height="1"/><rect fill="#FFD23F" x="1" y="4" width="1" height="1"/><rect fill="#8A5A00" x="2" y="4" width="5" height="1"/><rect fill="#FFD23F" x="7" y="4" width="2" height="1"/><rect fill="#8A5A00" x="9" y="4" width="1" height="1"/><rect fill="#8A5A00" x="0" y="5" width="1" height="1"/><rect fill="#FFD23F" x="1" y="5" width="2" height="1"/><rect fill="#8A5A00" x="3" y="5" width="3" height="1"/><rect fill="#FFD23F" x="6" y="5" width="3" height="1"/><rect fill="#8A5A00" x="9" y="5" width="1" height="1"/><rect fill="#8A5A00" x="0" y="6" width="1" height="1"/><rect fill="#FFD23F" x="1" y="6" width="2" height="1"/><rect fill="#8A5A00" x="3" y="6" width="1" height="1"/><rect fill="#FFD23F" x="4" y="6" width="1" height="1"/><rect fill="#8A5A00" x="5" y="6" width="1" height="1"/><rect fill="#FFD23F" x="6" y="6" width="3" height="1"/><rect fill="#8A5A00" x="9" y="6" width="1" height="1"/><rect fill="#8A5A00" x="0" y="7" width="1" height="1"/><rect fill="#FFD23F" x="1" y="7" width="7" height="1"/><rect fill="#D9A400" x="8" y="7" width="1" height="1"/><rect fill="#8A5A00" x="9" y="7" width="1" height="1"/><rect fill="#8A5A00" x="1" y="8" width="1" height="1"/><rect fill="#FFD23F" x="2" y="8" width="5" height="1"/><rect fill="#D9A400" x="7" y="8" width="1" height="1"/><rect fill="#8A5A00" x="8" y="8" width="1" height="1"/><rect fill="#8A5A00" x="2" y="9" width="6" height="1"/></svg>
       <span>game<span class="logo-halk">.asked.hu</span></span>
     </a>
-    <a class="gomb gomb-tele" data-bekuldes href="#bekuldes">Submit a game</a>
+    <a class="gomb" data-bekuldes href="#bekuldes">Submit a game</a>
   </header>
 
   <main>
     <section class="hos" aria-labelledby="focim">
-      <h1 id="focim">Open-source games, on one&nbsp;shelf.</h1>
-      <p class="bevezeto">Every game here lives in its own GitHub repository. This page just shows you where to find them. Each one comes with its source code: play it, read it, build on it.</p>
+      <div class="tabla">
+        <h1 id="focim" class="neon">Open-source arcade</h1>
+        <p class="bevezeto">Every game here lives in its own GitHub repository. This page just shows you where to find them. Each one comes with its source code: play it, read it, build on it.</p>
+      </div>
     </section>
 
     <section class="szurok" aria-label="Search and filter">
       <div class="szurok-sor">
         <label class="kereso">
           <span class="sr">Search</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2.5"/></svg>
           <input id="kereses" type="search" placeholder="Search by name, description or language" autocomplete="off">
         </label>
         <label class="rendezes">
@@ -56,13 +58,15 @@
       <p class="talalat" id="talalat" aria-live="polite"></p>
     </section>
 
-    <section id="polc" class="polc" aria-label="Games">
-      <ul class="racs" id="racs"></ul>
-      <div class="ures" id="ures" hidden></div>
+    <section id="polc" class="terem" aria-label="Games">
+      <div class="polc">
+        <ul class="racs" id="racs"></ul>
+        <div class="ures" id="ures" hidden></div>
+      </div>
     </section>
 
     <section class="bekuldes" id="bekuldes" aria-labelledby="bekuldes-cim">
-      <h2 id="bekuldes-cim">How a game gets on the shelf</h2>
+      <h2 id="bekuldes-cim">How a game gets a cabinet</h2>
       <ol class="lepesek">
         <li>
           <h3>You fill in the form</h3>
@@ -74,7 +78,7 @@
         </li>
         <li>
           <h3>I review it, and it goes up</h3>
-          <p>If everything looks good, I approve it, and your cartridge shows up on the shelf within a few minutes.</p>
+          <p>If everything looks good, I approve it, and your game shows up in the arcade within a few minutes.</p>
         </li>
       </ol>
       <div class="feltetelek">
@@ -84,7 +88,7 @@
           <li>An open-source license, such as MIT, GPL, Apache or MPL. Non-commercial (NC) licenses don't qualify.</li>
           <li>A working game that people can play, download or build.</li>
         </ul>
-        <a class="gomb gomb-tele gomb-nagy" data-bekuldes href="#bekuldes">Submit a game</a>
+        <a class="gomb gomb-nagy" data-bekuldes href="#bekuldes">Submit a game</a>
       </div>
     </section>
   </main>
@@ -97,24 +101,32 @@
   <template id="kazetta-sablon">
     <li class="hely">
       <article class="kazetta">
-        <div class="bordak" aria-hidden="true"></div>
-        <div class="cimke">
-          <div class="cimke-kep" hidden><img alt="" loading="lazy" decoding="async"></div>
-          <h3 class="cimke-cim"></h3>
+        <div class="marki"><h3 class="cimke-cim"></h3></div>
+        <div class="kepernyo-keret">
+          <div class="kepernyo">
+            <div class="cimke-kep" hidden><img alt="" loading="lazy" decoding="async"></div>
+            <span class="kepernyo-cim" aria-hidden="true"></span>
+            <span class="press" aria-hidden="true">Press start</span>
+          </div>
+        </div>
+        <div class="test">
           <p class="cimke-szerzo"></p>
+          <p class="leiras"></p>
+          <p class="mufaj"></p>
+        </div>
+        <div class="panel">
+          <svg class="joy" viewBox="0 0 9 10" shape-rendering="crispEdges" aria-hidden="true"><rect fill="#FF4F5E" x="2" y="0" width="5" height="1"/><rect fill="#FF4F5E" x="1" y="1" width="1" height="1"/><rect fill="#FFC4CA" x="2" y="1" width="2" height="1"/><rect fill="#FF4F5E" x="4" y="1" width="4" height="1"/><rect fill="#FF4F5E" x="1" y="2" width="1" height="1"/><rect fill="#FFC4CA" x="2" y="2" width="1" height="1"/><rect fill="#FF4F5E" x="3" y="2" width="5" height="1"/><rect fill="#FF4F5E" x="1" y="3" width="6" height="1"/><rect fill="#B8243A" x="7" y="3" width="1" height="1"/><rect fill="#FF4F5E" x="2" y="4" width="4" height="1"/><rect fill="#B8243A" x="6" y="4" width="1" height="1"/><rect fill="#C9C2D8" x="4" y="5" width="1" height="1"/><rect fill="#C9C2D8" x="4" y="6" width="1" height="1"/><rect fill="#C9C2D8" x="4" y="7" width="1" height="1"/><rect fill="#0A0812" x="2" y="8" width="5" height="1"/><rect fill="#0A0812" x="1" y="9" width="7" height="1"/></svg>
+          <div class="muveletek">
+            <a class="gomb jatek" target="_blank" rel="noopener"></a>
+            <a class="gomb forras" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+        <div class="ajto">
           <div class="cimke-alj">
             <span class="licenc"></span>
             <span class="csillag"></span>
           </div>
-        </div>
-        <div class="test">
-          <p class="leiras"></p>
-          <p class="mufaj"></p>
           <ul class="platform-lista" aria-label="Platforms"></ul>
-          <div class="muveletek">
-            <a class="gomb gomb-tele jatek" target="_blank" rel="noopener"></a>
-            <a class="gomb forras" target="_blank" rel="noopener">Source code</a>
-          </div>
         </div>
       </article>
     </li>

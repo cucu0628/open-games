@@ -47,10 +47,11 @@
     k.dataset.szin = szinFor(j);
 
     const cim = li.querySelector(".cimke-cim");
-    cim.textContent = j.title;
+    const kepCim = li.querySelector(".kepernyo-cim");
+    cim.textContent = kepCim.textContent = j.title;
     const hossz = Math.max(...j.title.split(/\s+/).map((w) => w.length));
-    if (j.title.length > 22 || hossz > 11) cim.dataset.hossz = "hosszu";
-    else if (j.title.length > 12 || hossz > 8) cim.dataset.hossz = "kozepes";
+    const meret = j.title.length > 22 || hossz > 11 ? "hosszu" : j.title.length > 12 || hossz > 8 ? "kozepes" : "";
+    if (meret) cim.dataset.hossz = kepCim.dataset.hossz = meret;
 
     li.querySelector(".cimke-szerzo").textContent = `by ${j.repo.split("/")[0]}`;
 
@@ -174,11 +175,10 @@
     const li = document.createElement("li");
     li.className = "hely";
     li.innerHTML = `<article class="kazetta szellem">
-        <div class="cimke"><h3 class="cimke-cim">Your game here</h3></div>
-        <div class="test">
-          <p>The shelf is empty. Submit the first open-source game, and this slot is yours.</p>
-          <div class="muveletek"><a class="gomb gomb-tele" target="_blank" rel="noopener">Submit a game</a></div>
-        </div>
+        <div class="marki"><h3 class="cimke-cim">Your game here</h3></div>
+        <div class="kepernyo-keret"><div class="kepernyo"><span class="kepernyo-cim" aria-hidden="true">Free cabinet</span></div></div>
+        <div class="test"><p class="leiras">The arcade is empty. Submit the first open-source game, and this cabinet is yours.</p></div>
+        <div class="panel"><div class="muveletek"><a class="gomb jatek" target="_blank" rel="noopener">Submit a game</a></div></div>
       </article>`;
     li.querySelector("a").href = bekuldesUrl;
     return li;
@@ -194,12 +194,12 @@
     if (elsoRajz) {
       elsoRajz = false;
       racs.classList.add("erkezik");
-      const vege = Math.min(elemek.length, 13) * 70 + 800;
+      const vege = Math.min(elemek.length, 13) * 140 + 1400;
       setTimeout(() => racs.classList.remove("erkezik"), vege);
     }
     const osszes = allapot.jatekok.length;
     talalat.textContent = lista.length === osszes
-      ? `${osszes} ${osszes === 1 ? "game" : "games"} on the shelf`
+      ? `${osszes} ${osszes === 1 ? "game" : "games"} in the arcade`
       : `${lista.length} of ${osszes} games`;
 
     if (!osszes) {
@@ -211,7 +211,7 @@
       b.className = "gomb";
       b.textContent = "Clear filters";
       b.addEventListener("click", torol);
-      uresAllapot("No games match.", "Nothing on the shelf matches these filters. Try fewer filters or a different search.", b);
+      uresAllapot("No games match.", "Nothing in the arcade matches these filters. Try fewer filters or a different search.", b);
     } else {
       ures.hidden = true;
     }
