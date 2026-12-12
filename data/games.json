@@ -25,6 +25,32 @@
       "pushedAt": "2026-12-03",
       "addedAt": "2026-12-03",
       "issue": 1
+    },
+    {
+      "id": "bbodis/cogfield",
+      "title": "Cogfield",
+      "repo": "bbodis/Cogfield",
+      "playUrl": "https://bbodis.github.io/Cogfield/",
+      "description": "Build a factory from scratch: mine, smelt and automate with belts, research new tech, defend against monster raids and bosses, then build the Stellar Gate.",
+      "genres": [
+        "Strategy",
+        "Simulation",
+        "Other"
+      ],
+      "platforms": [
+        "Browser",
+        "Windows"
+      ],
+      "image": "data/shots/bbodis--cogfield.png",
+      "color": "zold",
+      "license": "MIT",
+      "sourceAvailable": false,
+      "language": "HTML",
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-12-12",
+      "addedAt": "2026-12-12",
+      "issue": 2
     }
   ]
 }
