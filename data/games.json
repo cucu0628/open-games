@@ -75,6 +75,29 @@
       "pushedAt": "2026-12-27",
       "addedAt": "2026-12-27",
       "issue": 3
+    },
+    {
+      "id": "lagzilajos/snowball",
+      "title": "Snowattack",
+      "repo": "lagzilajos/snowball",
+      "playUrl": "https://snowattack.lagzilajos.hu/",
+      "description": "A chaotic pixel-art snowball fight. Build snow walls, dive over snowballs, beat yeti bosses and steal flags, solo or with friends online. Even the map can change mid-match!",
+      "genres": [
+        "Arcade"
+      ],
+      "platforms": [
+        "Browser"
+      ],
+      "image": null,
+      "color": null,
+      "license": "GPL-3.0",
+      "sourceAvailable": false,
+      "language": "JavaScript",
+      "stars": 1,
+      "archived": false,
+      "pushedAt": "2026-12-27",
+      "addedAt": "2026-12-27",
+      "issue": 4
     }
   ]
 }
