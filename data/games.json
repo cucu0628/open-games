@@ -51,6 +51,30 @@
       "pushedAt": "2026-12-13",
       "addedAt": "2026-12-12",
       "issue": 2
+    },
+    {
+      "id": "lagzilajos/sandfall",
+      "title": "Sandbound",
+      "repo": "lagzilajos/Sandfall",
+      "playUrl": "https://sand.lagzilajos.hu/",
+      "description": "A stranded astronaut turns an ocean planet into land, one handful of sand at a time. Build with trucks and cranes, find the giant crab that stole your ship, drain its lair and fly home.",
+      "genres": [
+        "Adventure",
+        "Simulation"
+      ],
+      "platforms": [
+        "Browser"
+      ],
+      "image": null,
+      "color": null,
+      "license": "GPL-3.0",
+      "sourceAvailable": false,
+      "language": "JavaScript",
+      "stars": 1,
+      "archived": false,
+      "pushedAt": "2026-12-27",
+      "addedAt": "2026-12-27",
+      "issue": 3
     }
   ]
 }
